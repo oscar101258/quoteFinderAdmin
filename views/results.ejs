@@ -1,0 +1,51 @@
+<%- include("partials/header.ejs")%>
+
+<body>
+    <div class="container my-5">
+
+    
+      <!-- Modal -->
+<div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Author Information</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <div id="authorInfo"></div>    
+      </div> 
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <h1 class="text-center mb-4"> Quotes Found</h1>
+
+    <div class="row">
+         <% for(i of rows) {%>
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <blockquote class="blockquote mb-3">
+                            <p><%= i.quote %></p>
+                        </blockquote>
+                        <footer class="blockquote-footer">
+                            <a href="#" id="<%=i.authorId%> class="text-decoration-none fw-semibold text-primary"> 
+                            <%= i.firstName%> <%= i.lastName%>
+                            </a>
+                        </footer>
+                    </div>
+                    
+                </div>
+            </div>
+           <%}%>
+      </div> 
+</div>
+    <%- include("partials/footer.ejs")%>
+    <script src="/js/script.js"></script>
+</body>
+</html>

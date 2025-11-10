@@ -1,0 +1,68 @@
+ <%- include("partials/header.ejs")%>
+  <body class="bg-light">
+    <div class="container py-5">
+    <h1 class="text-center mb-5">Quote Finder </h1>
+
+      <div class="card shadow p-4">
+       <form action="/searchByKeyword" class="mb-3">
+        <div class="mb-3">
+          <label for="keyword" class="form-label">Keyword:</label>
+           <input type="text" name="keyword" class="form-control" placeholder="Enter keyword">
+        </div>
+          <button class="btn btn-primary w-100">Search by Keyword</button>
+       </form>
+
+      </div>
+
+    <form action="/searchByAuthor" class="mb-3">
+      <label class="form-label">Author</label>
+      <select name="authorId" class="form-select mb-2">
+        <% for (author of authors) {%>
+          <option value="<%=author.authorId%>">
+            <%=author.firstName%> <%=author.lastName%>
+          </option>
+        <%}%>
+        </select>
+      
+      <button class="btn btn-success w-100">Search By Author</button>
+    </form>
+
+    <form action="/searchByCategory" class="mb-3">
+      <label class="form-label">Category</label>
+      <select name="categoryId" class="form-select mb-2">
+        <% for ( c of category) {%>
+          <option value="<%=c.category%>">
+             <%=c.category%> 
+          </option>
+        <%}%>
+        
+
+
+      </select>
+      <button class="btn btn-info w-100 text-white">Search by Category </button>
+
+    </form>
+    <form action="/searchByLikes" class="mb-3" >
+      <div class="row g-2">
+        <div class="col">
+           <label  for="minLikes">Min Likes:</label>
+          <input type="number" name="minLikes" class="form-control" id="minLikes" min="0" value="0">
+        </div>
+        <div class="col">
+          <label for="maxLikes">Max Likes:</label>
+          <input type="number" name="maxLikes" class="form-control" id="maxLikes" min="0" value="100">
+        </div>
+      </div>
+     
+      
+
+      <button class="btn btn-warning w-100 mt-3" type="submit">Search by Likes</button>
+    </form>
+
+
+      
+ </div>
+    </form>
+    <%- include("partials/footer")%>
+  </body>
+</html>
